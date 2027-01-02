@@ -78,7 +78,9 @@ final class ApplicationResolver
                 unset($_SERVER['APP_SERVICES_CACHE']);
             }
 
-            $lock = $owner = $cachePath = null;
+            $lock      = null;
+            $owner     = null;
+            $cachePath = null;
         }
 
         if (Env::get('APP_SERVICES_CACHE') !== null) {
