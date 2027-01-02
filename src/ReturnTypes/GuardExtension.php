@@ -41,7 +41,7 @@ final class GuardExtension implements DynamicMethodReturnTypeExtension
         MethodCall $methodCall,
         Scope $scope,
     ): Type|null {
-        $config     = $this->getContainer()->get('config');
+        $config     = $this->resolve('config');
         $authModels = [];
 
         if ($config !== null) {

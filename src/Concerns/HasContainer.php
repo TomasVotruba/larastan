@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Larastan\Larastan\Concerns;
 
 use Illuminate\Container\Container;
+use Illuminate\Contracts\Config\Repository as ConfigRepository;
 use Illuminate\Contracts\Container\Container as ContainerContract;
 use Throwable;
 
@@ -28,6 +29,10 @@ trait HasContainer
 
     /**
      * Resolve the given type from the container.
+     *
+     * @return ($abstract is 'config' ? ConfigRepository|null : ($abstract is class-string<T> ? T|null : mixed))
+     *
+     * @template T of object
      */
     public function resolve(string $abstract): mixed
     {

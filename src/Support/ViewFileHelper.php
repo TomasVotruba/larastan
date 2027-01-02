@@ -6,6 +6,8 @@ namespace Larastan\Larastan\Support;
 
 use Generator;
 use Illuminate\Contracts\View\Factory as ViewFactory;
+use Illuminate\View\Factory;
+use Illuminate\View\FileViewFinder;
 use Larastan\Larastan\Concerns\HasContainer;
 use PHPStan\Analyser\DependencyTracker;
 use PHPStan\DependencyInjection\AutowiredParameter;
@@ -42,7 +44,11 @@ final class ViewFileHelper
             return;
         }
 
-        $finder = $this->resolve(ViewFactory::class)->getFinder();
+        $finder = $this->getViewFinder();
+
+        if ($finder === null) {
+            return;
+        }
 
         $viewDirectories = array_merge(
             $finder->getPaths(),
@@ -57,9 +63,7 @@ final class ViewFileHelper
      */
     public function trackRootViewDirectories(DependencyTracker $dependencyTracker): void
     {
-        $finder = $this->resolve(ViewFactory::class)->getFinder();
-
-        foreach ($finder->getPaths() as $path) {
+        foreach ($this->getViewFinder()?->getPaths() ?? [] as $path) {
             $dependencyTracker->trackDirectoryDependency($this->fileHelper->absolutizePath($path), '*.blade.php');
         }
     }
@@ -77,9 +81,7 @@ final class ViewFileHelper
     /** @return Generator<int, string, void, void> */
     public function getRootViewFilePaths(): Generator
     {
-        $finder = $this->resolve(ViewFactory::class)->getFinder();
-
-        foreach ($finder->getPaths() as $path) {
+        foreach ($this->getViewFinder()?->getPaths() ?? [] as $path) {
             foreach ($this->getViews($path) as $view) {
                 yield $view->getPathname();
             }
@@ -110,6 +112,19 @@ final class ViewFileHelper
                 yield str_replace([DIRECTORY_SEPARATOR, '.blade.php'], ['.', ''], $viewName[1]);
             }
         }
+    }
+
+    private function getViewFinder(): FileViewFinder|null
+    {
+        $viewFactory = $this->resolve(ViewFactory::class);
+
+        if (! $viewFactory instanceof Factory) {
+            return null;
+        }
+
+        $finder = $viewFactory->getFinder();
+
+        return $finder instanceof FileViewFinder ? $finder : null;
     }
 
     /** @return SplFileInfo[] */

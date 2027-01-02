@@ -40,7 +40,6 @@ final class AuthExtension implements DynamicFunctionReturnTypeExtension
         Scope $scope,
     ): Type {
         if (count($functionCall->getArgs()) < 1) {
-            /** @var ?object $class */
             $class = $this->resolve(Factory::class);
 
             if ($class === null) {

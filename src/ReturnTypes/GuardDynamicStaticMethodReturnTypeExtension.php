@@ -20,6 +20,7 @@ use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
 
 use function count;
+use function is_array;
 use function is_string;
 
 #[AutowiredService]
@@ -44,7 +45,7 @@ class GuardDynamicStaticMethodReturnTypeExtension implements DynamicStaticMethod
     ): Type {
         $defaultReturnType = TypeCombinator::intersect(new ObjectType(Guard::class), new ObjectType(StatefulGuard::class));
 
-        $config = $this->getContainer()->get('config');
+        $config = $this->resolve('config');
 
         if ($config === null) {
             return $defaultReturnType;
@@ -67,7 +68,9 @@ class GuardDynamicStaticMethodReturnTypeExtension implements DynamicStaticMethod
             $guardName = $argStrings[0]->getValue();
         }
 
-        $driver = $config->get('auth.guards')[$guardName]['driver'] ?? null;
+        $guards      = $config->get('auth.guards');
+        $guardConfig = is_array($guards) ? $guards[$guardName] ?? null : null;
+        $driver      = is_array($guardConfig) ? $guardConfig['driver'] ?? null : null;
 
         if (! is_string($driver)) {
             return $defaultReturnType;

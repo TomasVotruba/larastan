@@ -48,7 +48,7 @@ final class ManagersMethodsExtension implements MethodsClassReflectionExtension
 
         $concrete = $this->resolve($classReflection->getName());
 
-        if ($concrete === null) {
+        if (! $concrete instanceof Manager) {
             return false;
         }
 

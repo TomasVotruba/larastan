@@ -10,7 +10,6 @@ use PHPStan\DependencyInjection\AutowiredService;
 use PHPStan\PhpDoc\StubFilesExtension;
 use SplFileInfo;
 use Symfony\Component\Finder\Finder;
-use Throwable;
 
 use function array_keys;
 use function array_values;
@@ -77,11 +76,7 @@ final class LarastanStubFilesExtension implements StubFilesExtension
             return $this->redisDriver;
         }
 
-        try {
-            $config = $this->getContainer()->get('config');
-        } catch (Throwable) {
-            return 'generic';
-        }
+        $config = $this->resolve('config');
 
         if ($config === null) {
             return 'generic';

@@ -200,7 +200,6 @@ final class MacroHelper
         $macroTraitProperty = null;
 
         if ($classReflection->isInterface() && Str::startsWith($classReflection->getName(), 'Illuminate\Contracts')) {
-            /** @var object|null $concrete */
             $concrete = $this->resolve($classReflection->getName());
 
             if ($concrete !== null) {

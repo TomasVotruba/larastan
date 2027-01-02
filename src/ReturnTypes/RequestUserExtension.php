@@ -45,7 +45,7 @@ final class RequestUserExtension implements DynamicMethodReturnTypeExtension
             return null;
         }
 
-        $config     = $this->getContainer()->get('config');
+        $config     = $this->resolve('config');
         $authModels = [];
 
         if ($config !== null) {
