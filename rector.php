@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\Class_\ConvertStaticToSelfRector;
 use Rector\CodeQuality\Rector\Empty_\SimplifyEmptyCheckOnEmptyArrayRector;
+use Rector\CodeQuality\Rector\Identical\StrlenZeroToIdenticalEmptyStringRector;
 use Rector\CodingStyle\Rector\Closure\ClosureDelegatingCallToFirstClassCallableRector;
 use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
 use Rector\Config\RectorConfig;
@@ -50,6 +51,7 @@ return RectorConfig::configure()
         RemovePhpVersionIdCheckRector::class,
         SimplifyEmptyCheckOnEmptyArrayRector::class,
         StringClassNameToClassConstantRector::class,
+        StrlenZeroToIdenticalEmptyStringRector::class,
     ])
     ->withSkip([
         // analysed code, inference tests depend on its exact form

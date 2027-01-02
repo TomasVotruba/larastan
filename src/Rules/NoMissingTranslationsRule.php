@@ -32,7 +32,6 @@ use function is_dir;
 use function json_decode;
 use function lang_path;
 use function str_contains;
-use function strlen;
 
 use const DIRECTORY_SEPARATOR;
 
@@ -93,7 +92,7 @@ final readonly class NoMissingTranslationsRule implements Rule
                         ->slice(1, -1) // Trim locale and filename
                         ->join('/');
 
-                    $root = strlen($prefix) > 0
+                    $root = $prefix !== ''
                         ? $prefix . '/' . $file->getFilenameWithoutExtension()
                         : $file->getFilenameWithoutExtension();
 
