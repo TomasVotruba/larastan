@@ -99,11 +99,11 @@ final readonly class NoMissingTranslationsRule implements Rule
 
                     $array = $this->filesystem->getRequire($file->getPathname());
 
-                    $translations = array_merge([$root], $this->keys($array, $root));
+                    $translations = array_merge([$root], is_array($array) ? $this->keys($array, $root) : []);
                 } elseif ($file->getExtension() === 'json') {
-                    $translations = array_keys(
-                        json_decode($this->filesystem->get($file->getPathname()), true),
-                    );
+                    $array = json_decode($this->filesystem->get($file->getPathname()), true);
+
+                    $translations = is_array($array) ? array_keys($array) : [];
                 }
 
                 return $translations;
@@ -144,7 +144,7 @@ final readonly class NoMissingTranslationsRule implements Rule
     }
 
     /**
-     * @param array<string, mixed> $array
+     * @param mixed[] $array
      *
      * @return string[]
      */

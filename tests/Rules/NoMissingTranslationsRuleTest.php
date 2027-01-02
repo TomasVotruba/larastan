@@ -19,6 +19,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Collectors\Collector;
 use PHPStan\Node\CollectedDataNode;
 use PHPStan\Rules\Rule;
+use PHPStan\Rules\RuleError;
 use PHPStan\Testing\RuleTestCase;
 use Tests\TestConfig;
 
@@ -159,6 +160,29 @@ final class NoMissingTranslationsRuleTest extends RuleTestCase
                 59,
             ],
         ]);
+    }
+
+    public function testSkipsTranslationFilesWithoutArray(): void
+    {
+        $viewFileHelper = new ViewFileHelper([], $this->getFileHelper());
+        $viewParser     = new ViewParser($this->getContainer()->getService('currentPhpVersionSimpleDirectParser'));
+        $rule           = new NoMissingTranslationsRule(
+            new UsedTranslationViewCollector($viewParser, $viewFileHelper),
+            $viewFileHelper,
+            new Filesystem(),
+            [__DIR__ . '/data/invalid-translations'],
+        );
+
+        $node = new CollectedDataNode([
+            __FILE__ => [UsedTranslationFunctionCollector::class => [['Hello', 1], ['Welcome', 2]]],
+        ], false);
+
+        $errors = $rule->processNode($node, $this->createStubForIntersectionOfInterfaces([Scope::class, DependencyTracker::class]));
+
+        $messages = array_map(static fn (RuleError $error): string => $error->getMessage(), $errors);
+
+        $this->assertNotContains('Translation "Hello" has not been found.', $messages);
+        $this->assertContains('Translation "Welcome" has not been found.', $messages);
     }
 
     public function testTracksTranslationAndViewDirectories(): void
