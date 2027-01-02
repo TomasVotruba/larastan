@@ -10,7 +10,8 @@ require __DIR__ . '/../../../vendor/autoload.php';
 
 $_ENV['APP_BASE_PATH'] = $argv[1];
 $app = ApplicationResolver::resolve();
-echo 'MANIFEST:', json_encode(['manifest' => $app->getCachedServicesPath()], JSON_THROW_ON_ERROR), "\n";
+// one string, as echo writes each argument on its own and the reader could get only a part of the line
+echo 'MANIFEST:' . json_encode(['manifest' => $app->getCachedServicesPath()], JSON_THROW_ON_ERROR) . "\n";
 flush();
 if (trim((string) fgets(STDIN)) === 'SPAWN') {
     $input = new InputStream();
@@ -21,7 +22,7 @@ if (trim((string) fgets(STDIN)) === 'SPAWN') {
         fwrite(STDERR, $child->getErrorOutput());
         exit(1);
     }
-    echo 'CHILD:', trim(substr($child->getOutput(), 9)), "\n";
+    echo 'CHILD:' . trim(substr($child->getOutput(), 9)) . "\n";
     flush();
     fgets(STDIN);
     $input->close();
