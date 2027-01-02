@@ -9,6 +9,7 @@ use Rector\CodingStyle\Rector\Closure\ClosureDelegatingCallToFirstClassCallableR
 use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ConstFetch\RemovePhpVersionIdCheckRector;
+use Rector\EarlyReturn\Rector\If_\ChangeIfElseValueAssignToEarlyReturnRector;
 use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\Php80\Rector\FuncCall\ClassOnObjectRector;
@@ -36,6 +37,7 @@ return RectorConfig::configure()
         ArrayToFirstClassCallableRector::class,
         AssertEmptyNullableObjectToAssertInstanceofRector::class,
         AssertSameTrueFalseToAssertTrueFalseRector::class,
+        ChangeIfElseValueAssignToEarlyReturnRector::class,
         ClassOnObjectRector::class,
         ClassPropertyAssignToConstructorPromotionRector::class,
         ClosureDelegatingCallToFirstClassCallableRector::class,

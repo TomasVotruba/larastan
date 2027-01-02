@@ -104,13 +104,13 @@ final readonly class UsedTranslationViewCollector
 
         if ($quote === '"') {
             $string = str_replace("\\'", "\\\\'", $string);
-            $string = stripcslashes($string); // supports all escape sequences except Unicode
-        } else {
-            $string = str_replace('\\\\', '\\', $string);
-            $string = str_replace("\\'", "'", $string);
+
+            return stripcslashes($string); // supports all escape sequences except Unicode
         }
 
-        return $string;
+        $string = str_replace('\\\\', '\\', $string);
+
+        return str_replace("\\'", "'", $string);
     }
 
     /** @param array{0: array{string, int}, quote: array{string, int}, string: array{string, int}} $match */
