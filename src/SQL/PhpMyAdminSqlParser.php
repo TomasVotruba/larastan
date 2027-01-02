@@ -12,6 +12,7 @@ use PhpMyAdmin\SqlParser\Parser;
 use PhpMyAdmin\SqlParser\Statements\CreateStatement;
 
 use function is_array;
+use function is_string;
 use function restore_error_handler;
 use function set_error_handler;
 use function str_replace;
@@ -114,11 +115,13 @@ final readonly class PhpMyAdminSqlParser implements SqlParser
         $result = [];
 
         foreach ($options->options as $option) {
-            if (is_array($option)) {
-                $result[] = strtolower($option['name']);
-            } else {
-                $result[] = strtolower($option);
+            $name = is_array($option) ? $option['name'] ?? null : $option;
+
+            if (! is_string($name)) {
+                continue;
             }
+
+            $result[] = strtolower($name);
         }
 
         return $result;

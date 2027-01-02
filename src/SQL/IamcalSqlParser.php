@@ -7,8 +7,11 @@ namespace Larastan\Larastan\SQL;
 use iamcal\SQLParserSyntaxException;
 use PHPStan\DependencyInjection\NonAutowiredService;
 
+use function array_filter;
 use function array_key_exists;
+use function array_values;
 use function is_array;
+use function is_bool;
 use function is_string;
 use function max;
 
@@ -45,6 +48,10 @@ final class IamcalSqlParser implements SqlParser
             $columns = [];
 
             foreach ($fields as $field) {
+                if (! is_array($field)) {
+                    continue;
+                }
+
                 $fieldName = $field['name'] ?? null;
 
                 if (! is_string($fieldName)) {
@@ -62,7 +69,7 @@ final class IamcalSqlParser implements SqlParser
                     $fieldType,
                     $this->resolveTypeOptions($field),
                     $this->resolveNullable($field),
-                    $field['values'] ?? [],
+                    $this->resolveValues($field),
                 );
             }
 
@@ -73,7 +80,7 @@ final class IamcalSqlParser implements SqlParser
     }
 
     /**
-     * @param array<string, mixed> $field
+     * @param mixed[] $field
      *
      * @return list<lowercase-string>
      */
@@ -88,19 +95,34 @@ final class IamcalSqlParser implements SqlParser
         return $result;
     }
 
-    /** @param array<string, mixed> $field */
+    /**
+     * @param mixed[] $field
+     *
+     * @return list<string>
+     */
+    private function resolveValues(array $field): array
+    {
+        $values = $field['values'] ?? null;
+
+        return is_array($values) ? array_values(array_filter($values, is_string(...))) : [];
+    }
+
+    /** @param mixed[] $field */
     private function resolveNullable(array $field): bool
     {
-        if (array_key_exists('null', $field)) {
-            return $field['null'];
+        $nullable = $field['null'] ?? null;
+
+        if (is_bool($nullable)) {
+            return $nullable;
         }
 
         // The parser looks for NOT NULL only right after the type. PostgreSQL and SQLite
         // dumps write it after DEFAULT, CHECK or PRIMARY KEY. The opening parenthesis of
         // a DEFAULT expression is already consumed, so the depth cannot go below zero.
-        $depth = 0;
+        $depth  = 0;
+        $tokens = $field['more'] ?? null;
 
-        foreach ($field['more'] ?? [] as $token) {
+        foreach (is_array($tokens) ? $tokens : [] as $token) {
             if ($token === '(') {
                 $depth++;
             } elseif ($token === ')') {
