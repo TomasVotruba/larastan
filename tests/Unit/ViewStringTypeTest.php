@@ -41,7 +41,7 @@ final class ViewStringTypeTest extends TestCase
     {
         $type = new ViewStringType();
 
-        self::assertTrue($type->accepts(new ConstantStringType('some::view'), true)->maybe());
+        $this->assertTrue($type->accepts(new ConstantStringType('some::view'), true)->maybe());
     }
 
     #[Test]
@@ -49,7 +49,7 @@ final class ViewStringTypeTest extends TestCase
     {
         $type = new ViewStringType();
 
-        self::assertTrue($type->isSuperTypeOf(new ConstantStringType('some::view'))->maybe());
+        $this->assertTrue($type->isSuperTypeOf(new ConstantStringType('some::view'))->maybe());
     }
 
     #[Test]
@@ -64,10 +64,10 @@ final class ViewStringTypeTest extends TestCase
 
         $type = new ViewStringType();
 
-        self::assertTrue($type->accepts(new ConstantStringType('home'), true)->yes());
-        self::assertTrue($type->accepts(new ConstantStringType('missing'), true)->no());
-        self::assertTrue($type->isSuperTypeOf(new ConstantStringType('home'))->yes());
-        self::assertTrue($type->isSuperTypeOf(new ConstantStringType('missing'))->no());
+        $this->assertTrue($type->accepts(new ConstantStringType('home'), true)->yes());
+        $this->assertTrue($type->accepts(new ConstantStringType('missing'), true)->no());
+        $this->assertTrue($type->isSuperTypeOf(new ConstantStringType('home'))->yes());
+        $this->assertTrue($type->isSuperTypeOf(new ConstantStringType('missing'))->no());
     }
 
     #[Test]
@@ -75,11 +75,11 @@ final class ViewStringTypeTest extends TestCase
     {
         $type = new ViewStringType();
 
-        self::assertTrue($type->accepts(new StringType(), true)->maybe());
-        self::assertTrue($type->isSuperTypeOf(new StringType())->maybe());
-        self::assertTrue($type->accepts(new IntegerType(), true)->no());
-        self::assertTrue($type->isSuperTypeOf(new IntegerType())->no());
-        self::assertTrue($type->accepts(new ViewStringType(), true)->yes());
-        self::assertTrue($type->isSuperTypeOf(new ViewStringType())->yes());
+        $this->assertTrue($type->accepts(new StringType(), true)->maybe());
+        $this->assertTrue($type->isSuperTypeOf(new StringType())->maybe());
+        $this->assertTrue($type->accepts(new IntegerType(), true)->no());
+        $this->assertTrue($type->isSuperTypeOf(new IntegerType())->no());
+        $this->assertTrue($type->accepts(new ViewStringType(), true)->yes());
+        $this->assertTrue($type->isSuperTypeOf(new ViewStringType())->yes());
     }
 }

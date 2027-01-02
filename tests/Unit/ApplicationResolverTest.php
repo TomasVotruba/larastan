@@ -49,7 +49,7 @@ final class ApplicationResolverTest extends TestCase
     {
         $this->files    = new Filesystem();
         $this->skeleton = sys_get_temp_dir() . '/larastan-resolver-test-' . bin2hex(random_bytes(12));
-        self::assertTrue(mkdir($this->skeleton));
+        $this->assertTrue(mkdir($this->skeleton));
 
         foreach (new FilesystemIterator(default_skeleton_path()) as $item) {
             if ($item->getFilename() === 'vendor') {
@@ -59,23 +59,23 @@ final class ApplicationResolverTest extends TestCase
             $destination = $this->skeleton . '/' . $item->getFilename();
 
             if ($item->isDir()) {
-                self::assertTrue($this->files->copyDirectory($item->getPathname(), $destination));
+                $this->assertTrue($this->files->copyDirectory($item->getPathname(), $destination));
             } else {
-                self::assertTrue(copy($item->getPathname(), $destination));
+                $this->assertTrue(copy($item->getPathname(), $destination));
             }
         }
 
         $this->files->ensureDirectoryExists($this->skeleton . '/vendor/composer');
-        self::assertTrue(copy(__DIR__ . '/../../vendor/autoload.php', $this->skeleton . '/vendor/autoload.php'));
-        self::assertTrue(copy(__DIR__ . '/../../vendor/composer/installed.json', $this->skeleton . '/vendor/composer/installed.json'));
+        $this->assertTrue(copy(__DIR__ . '/../../vendor/autoload.php', $this->skeleton . '/vendor/autoload.php'));
+        $this->assertTrue(copy(__DIR__ . '/../../vendor/composer/installed.json', $this->skeleton . '/vendor/composer/installed.json'));
         $_ENV['APP_BASE_PATH'] = $this->skeleton;
     }
 
     protected function tearDown(): void
     {
         unset($_ENV['APP_BASE_PATH']);
-        self::assertSame(realpath($this->skeleton) . DIRECTORY_SEPARATOR . 'vendor', realpath($this->skeleton . '/vendor'));
-        self::assertTrue($this->files->deleteDirectory($this->skeleton));
+        $this->assertSame(realpath($this->skeleton) . DIRECTORY_SEPARATOR . 'vendor', realpath($this->skeleton . '/vendor'));
+        $this->assertTrue($this->files->deleteDirectory($this->skeleton));
     }
 
     #[Test]
@@ -87,9 +87,9 @@ final class ApplicationResolverTest extends TestCase
 
         try {
             $secondPath = $this->spawnChild($first, $firstInput);
-            self::assertNotSame($firstPath, $secondPath);
-            self::assertFileExists($firstPath);
-            self::assertFileExists($secondPath);
+            $this->assertNotSame($firstPath, $secondPath);
+            $this->assertFileExists($firstPath);
+            $this->assertFileExists($secondPath);
         } finally {
             $firstInput->close();
             $first->wait();
@@ -102,12 +102,12 @@ final class ApplicationResolverTest extends TestCase
     public function user_configured_service_manifest_is_not_deleted(): void
     {
         $customPath = $this->skeleton . '/bootstrap/cache/custom-services.php';
-        self::assertNotFalse(file_put_contents($customPath, '<?php return null;'));
+        $this->assertNotFalse(file_put_contents($customPath, '<?php return null;'));
         [$worker, $input, $manifest] = $this->startWorker('bootstrap/cache/custom-services.php');
-        self::assertSame(realpath($customPath), realpath($manifest));
+        $this->assertSame(realpath($customPath), realpath($manifest));
         $input->close();
         $worker->wait();
-        self::assertFileExists($customPath);
+        $this->assertFileExists($customPath);
     }
 
     #[Test]
@@ -122,7 +122,7 @@ final class ApplicationResolverTest extends TestCase
         [$second, $secondInput, $secondPath] = $this->startWorker();
 
         try {
-            self::assertSame($firstPath, $secondPath);
+            $this->assertSame($firstPath, $secondPath);
         } finally {
             $secondInput->close();
             $second->wait();
@@ -150,9 +150,9 @@ final class ApplicationResolverTest extends TestCase
         $lock->setInput($lockInput);
 
         try {
-            self::assertNotFalse(file_put_contents($firstPath, '<?php return ["providers" => []];'));
+            $this->assertNotFalse(file_put_contents($firstPath, '<?php return ["providers" => []];'));
             $lock->start();
-            self::assertTrue($lock->waitUntil(static fn ($type, $output): bool => str_contains($output, 'READY')));
+            $this->assertTrue($lock->waitUntil(static fn ($type, $output): bool => str_contains($output, 'READY')));
 
             set_error_handler(static function (int $severity, string $message): never {
                 throw new ErrorException($message, 0, $severity);
@@ -162,7 +162,7 @@ final class ApplicationResolverTest extends TestCase
                 $this->files->replace($firstPath, '<?php return [];');
                 self::fail('Replacing a manifest held without delete sharing should fail on Windows.');
             } catch (ErrorException $exception) {
-                self::assertStringContainsString('Access is denied', $exception->getMessage());
+                $this->assertStringContainsString('Access is denied', $exception->getMessage());
             } finally {
                 restore_error_handler();
             }
@@ -174,12 +174,12 @@ final class ApplicationResolverTest extends TestCase
             );
             $shared->run();
             $sharedOutput = $shared->getOutput() . $shared->getErrorOutput();
-            self::assertStringContainsString('Access is denied', $sharedOutput);
-            self::assertStringNotContainsString('MANIFEST:', $sharedOutput);
+            $this->assertStringContainsString('Access is denied', $sharedOutput);
+            $this->assertStringNotContainsString('MANIFEST:', $sharedOutput);
 
             $secondPath = $this->spawnChild($first, $firstInput);
-            self::assertNotSame($firstPath, $secondPath);
-            self::assertFileExists($secondPath);
+            $this->assertNotSame($firstPath, $secondPath);
+            $this->assertFileExists($secondPath);
         } finally {
             $lockInput->close();
             $lock->wait();
@@ -199,7 +199,7 @@ final class ApplicationResolverTest extends TestCase
         );
         $process->setInput($input);
         $process->start();
-        self::assertTrue(
+        $this->assertTrue(
             $process->waitUntil(static fn ($type, $output): bool => str_contains($output, 'MANIFEST:')),
             $process->getErrorOutput(),
         );
@@ -212,14 +212,14 @@ final class ApplicationResolverTest extends TestCase
     private function spawnChild(Process $worker, InputStream $input): string
     {
         $input->write("SPAWN\n");
-        self::assertTrue(
+        $this->assertTrue(
             $worker->waitUntil(static fn ($type, $output): bool => str_contains($output, 'CHILD:')),
             $worker->getErrorOutput(),
         );
 
         $output   = $worker->getOutput();
         $position = strpos($output, 'CHILD:');
-        self::assertNotFalse($position);
+        $this->assertNotFalse($position);
         $data = json_decode(trim(substr($output, $position + 6)), true, flags: JSON_THROW_ON_ERROR);
 
         return $data['manifest'];

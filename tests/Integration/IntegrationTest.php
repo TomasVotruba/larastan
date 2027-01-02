@@ -678,11 +678,11 @@ class IntegrationTest extends PHPStanTestCase
     {
         $errors = $this->runAnalyse(__DIR__ . '/data/collection-multi-group-by.php');
 
-        self::assertCount(2, $errors);
-        self::assertSame(16, $errors[0]->getLine());
-        self::assertSame(17, $errors[1]->getLine());
-        self::assertSame('method.notFound', $errors[0]->getIdentifier());
-        self::assertSame('method.notFound', $errors[1]->getIdentifier());
+        $this->assertCount(2, $errors);
+        $this->assertSame(16, $errors[0]->getLine());
+        $this->assertSame(17, $errors[1]->getLine());
+        $this->assertSame('method.notFound', $errors[0]->getIdentifier());
+        $this->assertSame('method.notFound', $errors[1]->getIdentifier());
     }
 
     /**

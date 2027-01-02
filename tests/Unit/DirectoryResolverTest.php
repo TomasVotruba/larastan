@@ -48,7 +48,7 @@ final class DirectoryResolverTest extends PHPStanTestCase
     #[Test]
     public function it_keeps_a_path_without_glob_characters_even_if_it_does_not_exist(): void
     {
-        self::assertSame(
+        $this->assertSame(
             [$this->root . '/a', $this->root . '/missing'],
             DirectoryResolver::resolve([$this->root . '/a', $this->root . '/missing'], $this->fileHelper),
         );
@@ -57,7 +57,7 @@ final class DirectoryResolverTest extends PHPStanTestCase
     #[Test]
     public function it_expands_a_glob_to_the_directories_it_matches(): void
     {
-        self::assertSame(
+        $this->assertSame(
             [$this->root . '/[literal]', $this->root . '/a', $this->root . '/b'],
             DirectoryResolver::resolve([$this->root . '/*'], $this->fileHelper),
         );
@@ -66,13 +66,13 @@ final class DirectoryResolverTest extends PHPStanTestCase
     #[Test]
     public function it_drops_a_glob_that_matches_no_directory(): void
     {
-        self::assertSame([], DirectoryResolver::resolve([$this->root . '/missing-*', $this->root . '/c.*'], $this->fileHelper));
+        $this->assertSame([], DirectoryResolver::resolve([$this->root . '/missing-*', $this->root . '/c.*'], $this->fileHelper));
     }
 
     #[Test]
     public function it_takes_an_existing_directory_with_glob_characters_literally(): void
     {
-        self::assertSame(
+        $this->assertSame(
             [$this->root . '/[literal]'],
             DirectoryResolver::resolve([$this->root . '/[literal]'], $this->fileHelper),
         );
@@ -81,7 +81,7 @@ final class DirectoryResolverTest extends PHPStanTestCase
     #[Test]
     public function it_makes_paths_absolute_and_keeps_globs(): void
     {
-        self::assertSame(
+        $this->assertSame(
             [$this->root . '/*', $this->root . '/missing'],
             DirectoryResolver::absolutize([$this->root . '/*', $this->root . '/missing/', $this->root . '/missing'], $this->fileHelper),
         );
@@ -90,7 +90,7 @@ final class DirectoryResolverTest extends PHPStanTestCase
     #[Test]
     public function it_lists_a_directory_once(): void
     {
-        self::assertSame(
+        $this->assertSame(
             [$this->root . '/a', $this->root . '/b'],
             DirectoryResolver::resolve([$this->root . '/a', $this->root . '/[ab]', $this->root . '/a/'], $this->fileHelper),
         );
