@@ -35,13 +35,13 @@ final class RouteNameResultCacheValueExtensionTest extends TestCase
     public function it_changes_the_value_when_the_route_is_added_or_removed(): void
     {
         $this->registerRoutes('employees.index');
-        self::assertSame('undefined', $this->extension->getValue('payslips.index'));
+        $this->assertSame('undefined', $this->extension->getValue('payslips.index'));
 
         $this->registerRoutes('employees.index', 'payslips.index');
-        self::assertSame('defined', $this->extension->getValue('payslips.index'));
+        $this->assertSame('defined', $this->extension->getValue('payslips.index'));
 
         $this->registerRoutes('employees.index', 'payslips.list');
-        self::assertSame('undefined', $this->extension->getValue('payslips.index'));
+        $this->assertSame('undefined', $this->extension->getValue('payslips.index'));
     }
 
     #[Test]
@@ -50,14 +50,14 @@ final class RouteNameResultCacheValueExtensionTest extends TestCase
         $this->registerRoutes('employees.index');
         $this->router->setCompiledRoutes($this->router->getRoutes()->compile());
 
-        self::assertTrue($this->extension->isDefined('employees.index'));
-        self::assertFalse($this->extension->isDefined('payslips.index'));
+        $this->assertTrue($this->extension->isDefined('employees.index'));
+        $this->assertFalse($this->extension->isDefined('payslips.index'));
     }
 
     #[Test]
     public function it_reports_every_name_when_there_are_no_named_routes(): void
     {
-        self::assertFalse($this->extension->isDefined('employees.index'));
+        $this->assertFalse($this->extension->isDefined('employees.index'));
     }
 
     private function registerRoutes(string ...$names): void

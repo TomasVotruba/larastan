@@ -40,8 +40,8 @@ final class MigrationHelperTest extends PHPStanTestCase
     {
         $migrationHelper = new MigrationHelper($this->parser, [__DIR__ . '/data/missing'], $this->fileHelper, false, $this->reflectionProvider, $this->initializerExprTypeResolver, new IamcalSqlParser());
 
-        self::assertSame([$this->fileHelper->absolutizePath(__DIR__ . '/data/missing')], $migrationHelper->getMigrationDirectories());
-        self::assertSame([], $migrationHelper->getMigrationFiles());
+        $this->assertSame([$this->fileHelper->absolutizePath(__DIR__ . '/data/missing')], $migrationHelper->getMigrationDirectories());
+        $this->assertSame([], $migrationHelper->getMigrationFiles());
     }
 
     #[Test]
@@ -49,7 +49,7 @@ final class MigrationHelperTest extends PHPStanTestCase
     {
         $migrationHelper = new MigrationHelper($this->parser, [__DIR__ . '/data/basic_migration'], $this->fileHelper, true, $this->reflectionProvider, $this->initializerExprTypeResolver, new IamcalSqlParser());
 
-        self::assertSame([], $migrationHelper->getMigrationDirectories());
+        $this->assertSame([], $migrationHelper->getMigrationDirectories());
     }
 
     #[Test]
@@ -57,7 +57,7 @@ final class MigrationHelperTest extends PHPStanTestCase
     {
         $migrationHelper = new MigrationHelper($this->parser, ['foobar'], $this->fileHelper, false, $this->reflectionProvider, $this->initializerExprTypeResolver, new IamcalSqlParser());
 
-        self::assertSame([], $migrationHelper->initializeTables());
+        $this->assertSame([], $migrationHelper->initializeTables());
     }
 
     #[Test]
@@ -87,20 +87,20 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(1, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertCount(8, $tables['users']->columns);
-        self::assertSame(['id', 'email', 'birthday', 'city', 'zip', 'created_at', 'updated_at', 'active'], array_keys($tables['users']->columns));
-        self::assertSame('non-negative-int', $tables['users']->columns['id']->readableType);
-        self::assertSame('string', $tables['users']->columns['email']->readableType);
-        self::assertSame('string', $tables['users']->columns['birthday']->readableType);
-        self::assertSame('string', $tables['users']->columns['city']->readableType);
-        self::assertTrue($tables['users']->columns['city']->nullable);
-        self::assertSame('int', $tables['users']->columns['zip']->readableType);
-        self::assertFalse($tables['users']->columns['zip']->nullable);
-        self::assertSame('string', $tables['users']->columns['created_at']->readableType);
-        self::assertSame('string', $tables['users']->columns['updated_at']->readableType);
-        self::assertSame('int', $tables['users']->columns['active']->readableType);
+        $this->assertCount(1, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertCount(8, $tables['users']->columns);
+        $this->assertSame(['id', 'email', 'birthday', 'city', 'zip', 'created_at', 'updated_at', 'active'], array_keys($tables['users']->columns));
+        $this->assertSame('non-negative-int', $tables['users']->columns['id']->readableType);
+        $this->assertSame('string', $tables['users']->columns['email']->readableType);
+        $this->assertSame('string', $tables['users']->columns['birthday']->readableType);
+        $this->assertSame('string', $tables['users']->columns['city']->readableType);
+        $this->assertTrue($tables['users']->columns['city']->nullable);
+        $this->assertSame('int', $tables['users']->columns['zip']->readableType);
+        $this->assertFalse($tables['users']->columns['zip']->nullable);
+        $this->assertSame('string', $tables['users']->columns['created_at']->readableType);
+        $this->assertSame('string', $tables['users']->columns['updated_at']->readableType);
+        $this->assertSame('int', $tables['users']->columns['active']->readableType);
     }
 
     #[Test]
@@ -113,9 +113,9 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(2, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertArrayHasKey('teams', $tables);
+        $this->assertCount(2, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertArrayHasKey('teams', $tables);
     }
 
     #[Test]
@@ -127,15 +127,15 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(1, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertCount(5, $tables['users']->columns);
-        self::assertSame(['id', 'name', 'created_at', 'updated_at', 'email'], array_keys($tables['users']->columns));
-        self::assertSame('non-negative-int', $tables['users']->columns['id']->readableType);
-        self::assertSame('string', $tables['users']->columns['name']->readableType);
-        self::assertSame('string', $tables['users']->columns['email']->readableType);
-        self::assertSame('string', $tables['users']->columns['created_at']->readableType);
-        self::assertSame('string', $tables['users']->columns['updated_at']->readableType);
+        $this->assertCount(1, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertCount(5, $tables['users']->columns);
+        $this->assertSame(['id', 'name', 'created_at', 'updated_at', 'email'], array_keys($tables['users']->columns));
+        $this->assertSame('non-negative-int', $tables['users']->columns['id']->readableType);
+        $this->assertSame('string', $tables['users']->columns['name']->readableType);
+        $this->assertSame('string', $tables['users']->columns['email']->readableType);
+        $this->assertSame('string', $tables['users']->columns['created_at']->readableType);
+        $this->assertSame('string', $tables['users']->columns['updated_at']->readableType);
     }
 
     #[Test]
@@ -147,13 +147,13 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(1, $tables);
-        self::assertArrayNotHasKey('users', $tables);
-        self::assertArrayHasKey('accounts', $tables);
+        $this->assertCount(1, $tables);
+        $this->assertArrayNotHasKey('users', $tables);
+        $this->assertArrayHasKey('accounts', $tables);
         $columns = $tables['accounts']->columns;
-        self::assertArrayNotHasKey('name', $columns);
-        self::assertArrayHasKey('full_name', $columns);
-        self::assertSame('string', $columns['full_name']->readableType);
+        $this->assertArrayNotHasKey('name', $columns);
+        $this->assertArrayHasKey('full_name', $columns);
+        $this->assertSame('string', $columns['full_name']->readableType);
     }
 
     #[Test]
@@ -163,10 +163,10 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(1, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertCount(6, $tables['users']->columns);
-        self::assertSame('string', $tables['users']->columns['deleted_at']->readableType);
+        $this->assertCount(1, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertCount(6, $tables['users']->columns);
+        $this->assertSame('string', $tables['users']->columns['deleted_at']->readableType);
     }
 
     #[Test]
@@ -176,10 +176,10 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(1, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertCount(6, $tables['users']->columns);
-        self::assertSame('string', $tables['users']->columns['deleted_at']->readableType);
+        $this->assertCount(1, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertCount(6, $tables['users']->columns);
+        $this->assertSame('string', $tables['users']->columns['deleted_at']->readableType);
     }
 
     #[Test]
@@ -189,12 +189,12 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(1, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertCount(5, $tables['users']->columns);
-        self::assertSame(['id', 'name', 'email', 'created_at', 'updated_at'], array_keys($tables['users']->columns));
-        self::assertSame('string', $tables['users']->columns['created_at']->readableType);
-        self::assertSame('string', $tables['users']->columns['updated_at']->readableType);
+        $this->assertCount(1, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertCount(5, $tables['users']->columns);
+        $this->assertSame(['id', 'name', 'email', 'created_at', 'updated_at'], array_keys($tables['users']->columns));
+        $this->assertSame('string', $tables['users']->columns['created_at']->readableType);
+        $this->assertSame('string', $tables['users']->columns['updated_at']->readableType);
     }
 
     #[Test]
@@ -204,20 +204,20 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(1, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertCount(11, $tables['users']->columns);
-        self::assertSame('non-negative-int', $tables['users']->columns['id']->readableType);
-        self::assertSame('string', $tables['users']->columns['ip_address']->readableType);
-        self::assertSame('string', $tables['users']->columns['custom_ip_address']->readableType);
-        self::assertSame('string', $tables['users']->columns['mac_address']->readableType);
-        self::assertSame('string', $tables['users']->columns['custom_mac_address']->readableType);
-        self::assertSame('string', $tables['users']->columns['uuid']->readableType);
-        self::assertSame('string', $tables['users']->columns['custom_uuid']->readableType);
-        self::assertSame('string', $tables['users']->columns['ulid']->readableType);
-        self::assertSame('string', $tables['users']->columns['custom_ulid']->readableType);
-        self::assertSame('string', $tables['users']->columns['deleted_at']->readableType);
-        self::assertSame('string', $tables['users']->columns['custom_soft_deletes']->readableType);
+        $this->assertCount(1, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertCount(11, $tables['users']->columns);
+        $this->assertSame('non-negative-int', $tables['users']->columns['id']->readableType);
+        $this->assertSame('string', $tables['users']->columns['ip_address']->readableType);
+        $this->assertSame('string', $tables['users']->columns['custom_ip_address']->readableType);
+        $this->assertSame('string', $tables['users']->columns['mac_address']->readableType);
+        $this->assertSame('string', $tables['users']->columns['custom_mac_address']->readableType);
+        $this->assertSame('string', $tables['users']->columns['uuid']->readableType);
+        $this->assertSame('string', $tables['users']->columns['custom_uuid']->readableType);
+        $this->assertSame('string', $tables['users']->columns['ulid']->readableType);
+        $this->assertSame('string', $tables['users']->columns['custom_ulid']->readableType);
+        $this->assertSame('string', $tables['users']->columns['deleted_at']->readableType);
+        $this->assertSame('string', $tables['users']->columns['custom_soft_deletes']->readableType);
     }
 
     #[Test]
@@ -240,7 +240,7 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertSame([], $tables);
+        $this->assertSame([], $tables);
     }
 
     #[Test]
@@ -250,23 +250,23 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertFalse($tables['users']->columns['name']->nullable);
-        self::assertTrue($tables['users']->columns['email']->nullable);
-        self::assertTrue($tables['users']->columns['address1']->nullable);
+        $this->assertFalse($tables['users']->columns['name']->nullable);
+        $this->assertTrue($tables['users']->columns['email']->nullable);
+        $this->assertTrue($tables['users']->columns['address1']->nullable);
     }
 
     /** @param  array<string, SchemaTable> $tables */
     private function assertUsersTableSchema(array $tables): void
     {
-        self::assertCount(1, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertCount(5, $tables['users']->columns);
-        self::assertSame(['id', 'name', 'email', 'created_at', 'updated_at'], array_keys($tables['users']->columns));
-        self::assertSame('non-negative-int', $tables['users']->columns['id']->readableType);
-        self::assertSame('string', $tables['users']->columns['name']->readableType);
-        self::assertSame('string', $tables['users']->columns['email']->readableType);
-        self::assertSame('string', $tables['users']->columns['created_at']->readableType);
-        self::assertSame('string', $tables['users']->columns['updated_at']->readableType);
+        $this->assertCount(1, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertCount(5, $tables['users']->columns);
+        $this->assertSame(['id', 'name', 'email', 'created_at', 'updated_at'], array_keys($tables['users']->columns));
+        $this->assertSame('non-negative-int', $tables['users']->columns['id']->readableType);
+        $this->assertSame('string', $tables['users']->columns['name']->readableType);
+        $this->assertSame('string', $tables['users']->columns['email']->readableType);
+        $this->assertSame('string', $tables['users']->columns['created_at']->readableType);
+        $this->assertSame('string', $tables['users']->columns['updated_at']->readableType);
     }
 
     #[Test]
@@ -278,10 +278,10 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(1, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertCount(5, $tables['users']->columns);
-        self::assertSame(['id', 'name', 'email', 'created_at', 'updated_at'], array_keys($tables['users']->columns));
+        $this->assertCount(1, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertCount(5, $tables['users']->columns);
+        $this->assertSame(['id', 'name', 'email', 'created_at', 'updated_at'], array_keys($tables['users']->columns));
     }
 
     #[Test]
@@ -293,7 +293,7 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertSame(['id', 'name'], array_keys($tables['users']->columns));
+        $this->assertSame(['id', 'name'], array_keys($tables['users']->columns));
     }
 
     #[Test]
@@ -305,9 +305,9 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertSame(['id', 'name', 'nickname', 'age', 'email'], array_keys($tables['users']->columns));
-        self::assertTrue($tables['users']->columns['nickname']->nullable);
-        self::assertSame('non-negative-int', $tables['users']->columns['age']->readableType);
+        $this->assertSame(['id', 'name', 'nickname', 'age', 'email'], array_keys($tables['users']->columns));
+        $this->assertTrue($tables['users']->columns['nickname']->nullable);
+        $this->assertSame('non-negative-int', $tables['users']->columns['age']->readableType);
     }
 
     #[Test]
@@ -319,8 +319,8 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertSame(['id', 'title', 'user_id'], array_keys($tables['posts']->columns));
-        self::assertSame(['id'], array_keys($tables['comments']->columns));
+        $this->assertSame(['id', 'title', 'user_id'], array_keys($tables['posts']->columns));
+        $this->assertSame(['id'], array_keys($tables['comments']->columns));
     }
 
     #[Test]
@@ -332,10 +332,10 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(1, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertCount(3, $tables['users']->columns);
-        self::assertSame(['id', 'name', 'email'], array_keys($tables['users']->columns));
+        $this->assertCount(1, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertCount(3, $tables['users']->columns);
+        $this->assertSame(['id', 'name', 'email'], array_keys($tables['users']->columns));
     }
 
     #[Test]
@@ -347,10 +347,10 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertCount(1, $tables);
-        self::assertArrayHasKey('users', $tables);
-        self::assertCount(3, $tables['users']->columns);
-        self::assertSame(['id', 'name', 'email'], array_keys($tables['users']->columns));
+        $this->assertCount(1, $tables);
+        $this->assertArrayHasKey('users', $tables);
+        $this->assertCount(3, $tables['users']->columns);
+        $this->assertSame(['id', 'name', 'email'], array_keys($tables['users']->columns));
     }
 
     #[Test]
@@ -360,11 +360,11 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertArrayHasKey('id', $tables['users']->columns);
-        self::assertArrayHasKey('name', $tables['users']->columns);
-        self::assertArrayHasKey('email', $tables['users']->columns);
-        self::assertArrayHasKey('address1', $tables['users']->columns);
-        self::assertArrayHasKey('address2', $tables['users']->columns);
+        $this->assertArrayHasKey('id', $tables['users']->columns);
+        $this->assertArrayHasKey('name', $tables['users']->columns);
+        $this->assertArrayHasKey('email', $tables['users']->columns);
+        $this->assertArrayHasKey('address1', $tables['users']->columns);
+        $this->assertArrayHasKey('address2', $tables['users']->columns);
     }
 
     #[Test]
@@ -374,9 +374,9 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertArrayHasKey('id', $tables['users']->columns);
-        self::assertArrayHasKey('name', $tables['users']->columns);
-        self::assertArrayHasKey('email', $tables['users']->columns);
+        $this->assertArrayHasKey('id', $tables['users']->columns);
+        $this->assertArrayHasKey('name', $tables['users']->columns);
+        $this->assertArrayHasKey('email', $tables['users']->columns);
     }
 
     #[Test]
@@ -401,6 +401,6 @@ final class MigrationHelperTest extends PHPStanTestCase
 
         $tables = $migrationHelper->initializeTables();
 
-        self::assertSame('string', $tables['articles']->columns['member_with_custom_key_uuid']->readableType);
+        $this->assertSame('string', $tables['articles']->columns['member_with_custom_key_uuid']->readableType);
     }
 }

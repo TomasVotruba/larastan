@@ -32,12 +32,12 @@ final class DynamicRelationHelperTest extends PHPStanTestCase
 
         $enabled = $this->createHelper(true);
 
-        self::assertTrue($enabled->hasRelation($user, 'dynamicPosts'));
-        self::assertTrue($enabled->hasRelation($reflectionProvider->getClass(ChildUser::class), 'dynamicPosts'));
-        self::assertFalse($enabled->hasRelation($user, 'dynamicChildOnly'));
-        self::assertFalse($enabled->hasRelation($team, 'dynamicPosts'));
+        $this->assertTrue($enabled->hasRelation($user, 'dynamicPosts'));
+        $this->assertTrue($enabled->hasRelation($reflectionProvider->getClass(ChildUser::class), 'dynamicPosts'));
+        $this->assertFalse($enabled->hasRelation($user, 'dynamicChildOnly'));
+        $this->assertFalse($enabled->hasRelation($team, 'dynamicPosts'));
 
-        self::assertFalse($this->createHelper(false)->hasRelation($user, 'dynamicPosts'));
+        $this->assertFalse($this->createHelper(false)->hasRelation($user, 'dynamicPosts'));
     }
 
     #[Test]
@@ -49,8 +49,8 @@ final class DynamicRelationHelperTest extends PHPStanTestCase
             $collector->getFileKey(__DIR__ . '/../bootstrap.php'),
         );
 
-        self::assertContains($id, $this->analyseValueDependencies(__DIR__ . '/data/dynamic-relation-dependency.php'));
-        self::assertNotContains($id, $this->analyseValueDependencies(__DIR__ . '/data/no-dynamic-relation-dependency.php'));
+        $this->assertContains($id, $this->analyseValueDependencies(__DIR__ . '/data/dynamic-relation-dependency.php'));
+        $this->assertNotContains($id, $this->analyseValueDependencies(__DIR__ . '/data/no-dynamic-relation-dependency.php'));
     }
 
     private function createHelper(bool $resolveDynamicRelations): DynamicRelationHelper
@@ -77,7 +77,7 @@ final class DynamicRelationHelperTest extends PHPStanTestCase
             null,
         );
 
-        self::assertSame([], $result->getErrors());
+        $this->assertSame([], $result->getErrors());
 
         return $result->getValueDependencies()['dependents'][$file]['analysis'] ?? [];
     }

@@ -34,7 +34,7 @@ final class ModelPropertyTypeNodeResolverExtensionTest extends PHPStanTestCase
             null,
         );
 
-        self::assertSame([], $result->getErrors());
+        $this->assertSame([], $result->getErrors());
 
         $usersKey = SchemaTableResultCacheValueExtension::createKey(
             'users',
@@ -42,7 +42,7 @@ final class ModelPropertyTypeNodeResolverExtensionTest extends PHPStanTestCase
             $container->getByType(SquashedMigrationHelper::class)->getSchemaPaths(),
         );
 
-        self::assertContains(
+        $this->assertContains(
             ValueDependencyCollector::getId(SchemaTableResultCacheValueExtension::class, $usersKey),
             $result->getValueDependencies()['dependents'][$file]['analysis'],
         );

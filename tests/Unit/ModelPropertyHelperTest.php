@@ -75,8 +75,8 @@ final class ModelPropertyHelperTest extends PHPStanTestCase
         // The model uses #[Table(name: 'users')], not the default 'members' derived from
         // the class name. The fix ensures initializeModelAttributes() is called so the correct
         // table is resolved and columns from the users table are found.
-        self::assertTrue($modelPropertyHelper->hasDatabaseProperty($classReflection, 'email'));
-        self::assertFalse($modelPropertyHelper->hasDatabaseProperty($classReflection, 'nonexistent_column'));
+        $this->assertTrue($modelPropertyHelper->hasDatabaseProperty($classReflection, 'email'));
+        $this->assertFalse($modelPropertyHelper->hasDatabaseProperty($classReflection, 'nonexistent_column'));
     }
 
     #[Test]
@@ -85,8 +85,8 @@ final class ModelPropertyHelperTest extends PHPStanTestCase
         $modelPropertyHelper = $this->buildModelPropertyHelper([__DIR__ . '/data/basic_migration']);
         $classReflection     = $this->reflectionProvider->getClass(MemberWithCustomKey::class);
 
-        self::assertTrue($modelPropertyHelper->hasDatabaseProperty($classReflection, 'uuid'));
-        self::assertInstanceOf(
+        $this->assertTrue($modelPropertyHelper->hasDatabaseProperty($classReflection, 'uuid'));
+        $this->assertInstanceOf(
             StringType::class,
             $modelPropertyHelper->getDatabaseProperty($classReflection, 'uuid')->getReadableType(),
         );
@@ -98,7 +98,7 @@ final class ModelPropertyHelperTest extends PHPStanTestCase
         $modelPropertyHelper = $this->buildModelPropertyHelper([__DIR__ . '/data/basic_migration']);
         $classReflection     = $this->reflectionProvider->getClass(MemberWithNonIncrementingStringKey::class);
 
-        self::assertInstanceOf(
+        $this->assertInstanceOf(
             StringType::class,
             $modelPropertyHelper->getDatabaseProperty($classReflection, 'id')->getReadableType(),
         );
@@ -117,8 +117,8 @@ final class ModelPropertyHelperTest extends PHPStanTestCase
         foreach ($modelClasses as $modelClass) {
             $classReflection = $this->reflectionProvider->getClass($modelClass);
 
-            self::assertTrue($modelPropertyHelper->hasDatabaseProperty($classReflection, 'created_at'));
-            self::assertInstanceOf(
+            $this->assertTrue($modelPropertyHelper->hasDatabaseProperty($classReflection, 'created_at'));
+            $this->assertInstanceOf(
                 StringType::class,
                 TypeCombinator::removeNull(
                     $modelPropertyHelper->getDatabaseProperty($classReflection, 'created_at')->getReadableType(),
@@ -152,32 +152,32 @@ final class ModelPropertyHelperTest extends PHPStanTestCase
 
         $modelPropertyHelper = $this->buildModelPropertyHelper([], $migrationHelper, ['foobar']);
 
-        self::assertFalse($modelPropertyHelper->hasDatabaseProperty('users', 'email'));
+        $this->assertFalse($modelPropertyHelper->hasDatabaseProperty('users', 'email'));
         $lookupsAfterFirstLoad = $migrationHelper->migrationFileLookups;
 
         // An empty result still counts as loaded, so later lookups must not scan again.
-        self::assertFalse($modelPropertyHelper->hasDatabaseProperty('users', 'name'));
-        self::assertFalse($modelPropertyHelper->hasDatabaseProperty('posts', 'title'));
-        self::assertSame($lookupsAfterFirstLoad, $migrationHelper->migrationFileLookups);
+        $this->assertFalse($modelPropertyHelper->hasDatabaseProperty('users', 'name'));
+        $this->assertFalse($modelPropertyHelper->hasDatabaseProperty('posts', 'title'));
+        $this->assertSame($lookupsAfterFirstLoad, $migrationHelper->migrationFileLookups);
     }
 
     #[Test]
     public function it_tracks_only_the_table_of_the_model_for_files_using_it(): void
     {
         // Not the migration directories, which any edit of any migration would change
-        self::assertSame(
+        $this->assertSame(
             [$this->tableDependency('users')],
             $this->schemaDependencies(__DIR__ . '/data/model-schema-dependency.php'),
         );
 
-        self::assertSame([], $this->analyseValueDependencies(__DIR__ . '/data/no-model-schema-dependency.php'));
+        $this->assertSame([], $this->analyseValueDependencies(__DIR__ . '/data/no-model-schema-dependency.php'));
     }
 
     #[Test]
     public function it_tracks_the_tables_that_give_the_foreign_keys_of_the_model_their_type(): void
     {
         // App\Address has columns added with foreignIdFor(User::class) and foreignIdFor(Address::class)
-        self::assertEqualsCanonicalizing(
+        $this->assertEqualsCanonicalizing(
             [$this->tableDependency('addresses'), $this->tableDependency('users')],
             $this->schemaDependencies(__DIR__ . '/data/model-foreign-key-schema-dependency.php'),
         );
@@ -219,7 +219,7 @@ final class ModelPropertyHelperTest extends PHPStanTestCase
             null,
         );
 
-        self::assertSame([], $result->getErrors());
+        $this->assertSame([], $result->getErrors());
 
         return $result->getValueDependencies()['dependents'][$file]['analysis'];
     }

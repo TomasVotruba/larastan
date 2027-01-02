@@ -92,7 +92,7 @@ final class SchemaTableResultCacheValueExtensionTest extends PHPStanTestCase
 
         $this->writeMigration('2020_01_01_000000_users.php', $after);
 
-        self::assertSame($value, $this->valueOf('users'));
+        $this->assertSame($value, $this->valueOf('users'));
     }
 
     /** @return iterable<string, array{string, string}> */
@@ -154,8 +154,8 @@ final class SchemaTableResultCacheValueExtensionTest extends PHPStanTestCase
 
         $this->writeMigration('2020_01_01_000000_users.php', $after);
 
-        self::assertNotSame($value, $this->valueOf('users'));
-        self::assertNotSame($all, $this->valueOf(''));
+        $this->assertNotSame($value, $this->valueOf('users'));
+        $this->assertNotSame($all, $this->valueOf(''));
     }
 
     #[Test]
@@ -170,8 +170,8 @@ final class SchemaTableResultCacheValueExtensionTest extends PHPStanTestCase
 
         file_put_contents($file, "<?php class Tables { public const USERS = 'accounts'; }");
 
-        self::assertNotSame($users, $this->valueOf('users'));
-        self::assertNotSame($accounts, $this->valueOf('accounts'));
+        $this->assertNotSame($users, $this->valueOf('users'));
+        $this->assertNotSame($accounts, $this->valueOf('accounts'));
     }
 
     #[Test]
@@ -183,7 +183,7 @@ final class SchemaTableResultCacheValueExtensionTest extends PHPStanTestCase
 
         $this->writeMigration('2020_01_01_000000_users.php', "Schema::create('users', fn (Blueprint \$table) => \$table->id());", "Schema::drop('users');");
 
-        self::assertSame($value, $this->valueOf('users'));
+        $this->assertSame($value, $this->valueOf('users'));
     }
 
     #[Test]
@@ -197,8 +197,8 @@ final class SchemaTableResultCacheValueExtensionTest extends PHPStanTestCase
 
         file_put_contents($this->directory . '/schema/mysql.sql', 'CREATE TABLE `users` (`id` int NULL); CREATE TABLE `posts` (`id` int NOT NULL);');
 
-        self::assertNotSame($users, $this->valueOf('users'));
-        self::assertSame($posts, $this->valueOf('posts'));
+        $this->assertNotSame($users, $this->valueOf('users'));
+        $this->assertSame($posts, $this->valueOf('posts'));
     }
 
     #[Test]
@@ -210,7 +210,7 @@ final class SchemaTableResultCacheValueExtensionTest extends PHPStanTestCase
             ModelNeedingApplication::class,
         ));
 
-        self::assertNotSame($this->valueOf('users'), $this->valueOf('posts'));
+        $this->assertNotSame($this->valueOf('users'), $this->valueOf('posts'));
     }
 
     #[Test]
@@ -224,7 +224,7 @@ final class SchemaTableResultCacheValueExtensionTest extends PHPStanTestCase
         $this->writeMigration('2020_01_01_000000_create_users_table.php', "Schema::create('users', fn (Blueprint \$table) => \$table->id());", directory: 'modules/users/migrations');
 
         try {
-            self::assertNotSame($before, $this->createExtension()->getValue($key));
+            $this->assertNotSame($before, $this->createExtension()->getValue($key));
         } finally {
             unlink($this->directory . '/modules/users/migrations/2020_01_01_000000_create_users_table.php');
             rmdir($this->directory . '/modules/users/migrations');
@@ -245,11 +245,11 @@ final class SchemaTableResultCacheValueExtensionTest extends PHPStanTestCase
 
         $storedKey = $extension->keyToResultCache($key);
 
-        self::assertSame(
+        $this->assertSame(
             SchemaTableResultCacheValueExtension::createKey('users', ['migrations', '/elsewhere/migrations'], ['schema']),
             $storedKey,
         );
-        self::assertSame($key, $extension->keyFromResultCache($storedKey));
+        $this->assertSame($key, $extension->keyFromResultCache($storedKey));
     }
 
     private function valueOf(string $table): string

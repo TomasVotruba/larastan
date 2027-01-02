@@ -84,8 +84,8 @@ final class RecursiveDirectoryIteratorTest extends TestCase
             ),
         );
 
-        self::assertSame(array_keys($splFiles), array_keys($files));
-        self::assertContainsOnlyInstancesOf(SplFileInfo::class, $files);
+        $this->assertSame(array_keys($splFiles), array_keys($files));
+        $this->assertContainsOnlyInstancesOf(SplFileInfo::class, $files);
     }
 
     #[Test]
@@ -93,10 +93,10 @@ final class RecursiveDirectoryIteratorTest extends TestCase
     {
         $files = $this->scan($this->directory);
 
-        self::assertCount(43, $files);
-        self::assertArrayHasKey($this->directory . DIRECTORY_SEPARATOR . 'UPPERCASE.PHP', $files);
-        self::assertArrayHasKey($this->directory . DIRECTORY_SEPARATOR . 'sub' . DIRECTORY_SEPARATOR . 'nested.php', $files);
-        self::assertArrayHasKey(
+        $this->assertCount(43, $files);
+        $this->assertArrayHasKey($this->directory . DIRECTORY_SEPARATOR . 'UPPERCASE.PHP', $files);
+        $this->assertArrayHasKey($this->directory . DIRECTORY_SEPARATOR . 'sub' . DIRECTORY_SEPARATOR . 'nested.php', $files);
+        $this->assertArrayHasKey(
             $this->directory . DIRECTORY_SEPARATOR . 'sub' . DIRECTORY_SEPARATOR . 'deeper' . DIRECTORY_SEPARATOR . 'deep.php',
             $files,
         );
@@ -113,8 +113,8 @@ final class RecursiveDirectoryIteratorTest extends TestCase
         $first  = array_keys(iterator_to_array($iterator));
         $second = array_keys(iterator_to_array($iterator));
 
-        self::assertSame($first, $second);
-        self::assertNotSame([], $first);
+        $this->assertSame($first, $second);
+        $this->assertNotSame([], $first);
     }
 
     #[Test]
@@ -136,7 +136,7 @@ final class RecursiveDirectoryIteratorTest extends TestCase
         // Each child is constructed fresh, so its own first rewind() is
         // skipped by the same rule — a subdirectory's first buffered chunk
         // must not be lost either.
-        self::assertInstanceOf(RecursiveDirectoryIterator::class, $children);
+        $this->assertInstanceOf(RecursiveDirectoryIterator::class, $children);
     }
 
     #[Test]
@@ -144,16 +144,16 @@ final class RecursiveDirectoryIteratorTest extends TestCase
     {
         BrokenRewindDirectoryStream::$rewindCalls = 0;
 
-        self::assertTrue(stream_wrapper_register(BrokenRewindDirectoryStream::SCHEME, BrokenRewindDirectoryStream::class));
+        $this->assertTrue(stream_wrapper_register(BrokenRewindDirectoryStream::SCHEME, BrokenRewindDirectoryStream::class));
 
         try {
             $files = $this->scan(BrokenRewindDirectoryStream::SCHEME . '://root');
 
-            self::assertSame([
+            $this->assertSame([
                 BrokenRewindDirectoryStream::SCHEME . '://root' . DIRECTORY_SEPARATOR . 'one.php',
                 BrokenRewindDirectoryStream::SCHEME . '://root' . DIRECTORY_SEPARATOR . 'two.php',
             ], array_keys($files));
-            self::assertSame(0, BrokenRewindDirectoryStream::$rewindCalls);
+            $this->assertSame(0, BrokenRewindDirectoryStream::$rewindCalls);
         } finally {
             stream_wrapper_unregister(BrokenRewindDirectoryStream::SCHEME);
         }

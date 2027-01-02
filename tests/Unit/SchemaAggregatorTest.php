@@ -68,10 +68,10 @@ PHP, $constant));
 
         $aggregator->addStatements($statements);
 
-        self::assertArrayHasKey('users', $aggregator->tables);
-        self::assertSame(['id', 'email'], array_keys($aggregator->tables['users']->columns));
-        self::assertSame('string', $aggregator->tables['users']->columns['email']->readableType);
-        self::assertTrue($aggregator->tables['users']->columns['email']->nullable);
+        $this->assertArrayHasKey('users', $aggregator->tables);
+        $this->assertSame(['id', 'email'], array_keys($aggregator->tables['users']->columns));
+        $this->assertSame('string', $aggregator->tables['users']->columns['email']->readableType);
+        $this->assertTrue($aggregator->tables['users']->columns['email']->nullable);
     }
 
     #[Test]
@@ -95,21 +95,21 @@ PHP, $constant));
             SQL);
         PHP);
 
-        self::assertSame(['id', 'email', 'name'], array_keys($aggregator->tables['users']->columns));
-        self::assertSame('non-negative-int', $aggregator->tables['users']->columns['id']->readableType);
-        self::assertFalse($aggregator->tables['users']->columns['id']->nullable);
-        self::assertSame('string', $aggregator->tables['users']->columns['email']->readableType);
-        self::assertTrue($aggregator->tables['users']->columns['email']->nullable);
-        self::assertSame('string', $aggregator->tables['users']->columns['name']->readableType);
+        $this->assertSame(['id', 'email', 'name'], array_keys($aggregator->tables['users']->columns));
+        $this->assertSame('non-negative-int', $aggregator->tables['users']->columns['id']->readableType);
+        $this->assertFalse($aggregator->tables['users']->columns['id']->nullable);
+        $this->assertSame('string', $aggregator->tables['users']->columns['email']->readableType);
+        $this->assertTrue($aggregator->tables['users']->columns['email']->nullable);
+        $this->assertSame('string', $aggregator->tables['users']->columns['name']->readableType);
 
-        self::assertSame(['id'], array_keys($aggregator->tables['reports']->columns));
-        self::assertSame('non-negative-int', $aggregator->tables['reports']->columns['id']->readableType);
-        self::assertFalse($aggregator->tables['reports']->columns['id']->nullable);
+        $this->assertSame(['id'], array_keys($aggregator->tables['reports']->columns));
+        $this->assertSame('non-negative-int', $aggregator->tables['reports']->columns['id']->readableType);
+        $this->assertFalse($aggregator->tables['reports']->columns['id']->nullable);
 
-        self::assertSame(['id'], array_keys($aggregator->tables['posts']->columns));
-        self::assertSame('int', $aggregator->tables['posts']->columns['id']->readableType);
-        self::assertSame(['id', 'body'], array_keys($aggregator->tables['comments']->columns));
-        self::assertTrue($aggregator->tables['comments']->columns['body']->nullable);
+        $this->assertSame(['id'], array_keys($aggregator->tables['posts']->columns));
+        $this->assertSame('int', $aggregator->tables['posts']->columns['id']->readableType);
+        $this->assertSame(['id', 'body'], array_keys($aggregator->tables['comments']->columns));
+        $this->assertTrue($aggregator->tables['comments']->columns['body']->nullable);
     }
 
     #[Test]
@@ -130,10 +130,10 @@ PHP, $constant));
             DB::statement($sql);
         PHP);
 
-        self::assertSame(['users'], array_keys($aggregator->tables));
-        self::assertArrayHasKey('name', $aggregator->tables['users']->columns);
-        self::assertArrayNotHasKey('id', $aggregator->tables['users']->columns);
-        self::assertArrayNotHasKey('full_name', $aggregator->tables['users']->columns);
+        $this->assertSame(['users'], array_keys($aggregator->tables));
+        $this->assertArrayHasKey('name', $aggregator->tables['users']->columns);
+        $this->assertArrayNotHasKey('id', $aggregator->tables['users']->columns);
+        $this->assertArrayNotHasKey('full_name', $aggregator->tables['users']->columns);
     }
 
     #[Test]
@@ -147,8 +147,8 @@ PHP, $constant));
             DB::statement('CREATE TABLE `users` (`id` int NOT NULL)');
         PHP);
 
-        self::assertSame(['name'], array_keys($aggregator->tables['users']->columns));
-        self::assertSame('string', $aggregator->tables['users']->columns['name']->readableType);
+        $this->assertSame(['name'], array_keys($aggregator->tables['users']->columns));
+        $this->assertSame('string', $aggregator->tables['users']->columns['name']->readableType);
     }
 
     #[Test]
@@ -162,7 +162,7 @@ PHP, $constant));
             DB::statement('CREATE TABLE `broken (id INT)');
         PHP);
 
-        self::assertSame(['name'], array_keys($aggregator->tables['users']->columns));
+        $this->assertSame(['name'], array_keys($aggregator->tables['users']->columns));
     }
 
     /** @return iterable<string, array{string}> */
@@ -221,7 +221,7 @@ PHP, $indexMethodCall));
             $columns[$name] = [$column->readableType, $column->nullable];
         }
 
-        self::assertSame([
+        $this->assertSame([
             'id' => ['non-negative-int', false],
             'body' => ['string', true],
             'location' => ['mixed', true],
@@ -248,7 +248,7 @@ PHP, $indexMethodCall));
             $columns[$name] = [$column->readableType, $column->nullable];
         }
 
-        self::assertSame([
+        $this->assertSame([
             'starts_at' => ['string', false],
             'opens_at' => ['string', false],
             'founded_in' => ['int|numeric-string', false],
@@ -274,7 +274,7 @@ PHP, $indexMethodCall));
             $columns[$name] = [$column->readableType, $column->nullable];
         }
 
-        self::assertSame([
+        $this->assertSame([
             'summary' => ['string', false],
             'note' => ['string', true],
             'search' => ['string', false],
@@ -296,7 +296,7 @@ PHP, $indexMethodCall));
             $columns[$name] = [$column->readableType, $column->nullable];
         }
 
-        self::assertSame([
+        $this->assertSame([
             'created_at' => ['string', true],
             'updated_at' => ['string', true],
         ], $columns);
@@ -335,9 +335,9 @@ PHP);
 
         $aggregator->addStatements($statements);
 
-        self::assertSame(['id', 'amount'], array_keys($aggregator->tables['compensations']->columns));
-        self::assertSame('float', $aggregator->tables['compensations']->columns['amount']->readableType);
-        self::assertTrue($aggregator->tables['compensations']->columns['amount']->nullable);
+        $this->assertSame(['id', 'amount'], array_keys($aggregator->tables['compensations']->columns));
+        $this->assertSame('float', $aggregator->tables['compensations']->columns['amount']->readableType);
+        $this->assertTrue($aggregator->tables['compensations']->columns['amount']->nullable);
     }
 
     #[Test]
@@ -381,7 +381,7 @@ PHP);
             $columns[$name] = [$column->readableType, $column->nullable];
         }
 
-        self::assertSame([
+        $this->assertSame([
             'numeric_type' => ['string', false],
             'numeric_id' => ['non-negative-int', false],
             'nullable_numeric_type' => ['string', true],
@@ -418,7 +418,7 @@ PHP);
             $columns[$name] = [$column->readableType, $column->nullable];
         }
 
-        self::assertSame([
+        $this->assertSame([
             'country_code' => ['string', false],
             'uuid_model_id' => ['string', false],
             'custom_foreign_ulid_for_name' => ['string', true],
@@ -451,7 +451,7 @@ PHP);
             });
         PHP, $arguments));
 
-        self::assertSame($remaining, array_keys($aggregator->tables['posts']->columns));
+        $this->assertSame($remaining, array_keys($aggregator->tables['posts']->columns));
     }
 
     #[Test]
@@ -473,9 +473,9 @@ PHP);
             Schema::drop('users');
         PHP);
 
-        self::assertSame('string', $aggregator->tables['cities']->columns['user_id']->readableType);
-        self::assertSame(['users', 'countries'], array_keys($aggregator->tables['cities']->references));
-        self::assertSame([], $aggregator->tables['countries']->references);
+        $this->assertSame('string', $aggregator->tables['cities']->columns['user_id']->readableType);
+        $this->assertSame(['users', 'countries'], array_keys($aggregator->tables['cities']->references));
+        $this->assertSame([], $aggregator->tables['countries']->references);
     }
 
     #[Test]
@@ -487,8 +487,8 @@ PHP);
             });
         PHP);
 
-        self::assertSame(['missing_model_id'], array_keys($aggregator->tables['cities']->columns));
-        self::assertSame('int', $aggregator->tables['cities']->columns['missing_model_id']->readableType);
+        $this->assertSame(['missing_model_id'], array_keys($aggregator->tables['cities']->columns));
+        $this->assertSame('int', $aggregator->tables['cities']->columns['missing_model_id']->readableType);
     }
 
     /** @return iterable<string, array{string}> */
@@ -534,8 +534,8 @@ PHP, $case));
 
         $aggregator->addStatements($statements);
 
-        self::assertSame(['statuses'], array_keys($aggregator->tables));
-        self::assertSame(['id'], array_keys($aggregator->tables['statuses']->columns));
+        $this->assertSame(['statuses'], array_keys($aggregator->tables));
+        $this->assertSame(['id'], array_keys($aggregator->tables['statuses']->columns));
     }
 
     #[Test]
@@ -552,7 +552,7 @@ PHP, $case));
             Schema::connection('mysql')->whenTableDoesntHaveIndex('users', callback: fn (Blueprint $table) => $table->string('email')->unique(), index: ['email']);
         PHP);
 
-        self::assertSame(['id', 'age', 'email'], array_keys($aggregator->tables['users']->columns));
+        $this->assertSame(['id', 'age', 'email'], array_keys($aggregator->tables['users']->columns));
     }
 
     #[Test]
@@ -568,10 +568,10 @@ PHP, $case));
             });
         PHP);
 
-        self::assertSame(['id', 'kyc_status', 'age'], array_keys($aggregator->tables['users']->columns));
-        self::assertSame('string', $aggregator->tables['users']->columns['kyc_status']->readableType);
-        self::assertTrue($aggregator->tables['users']->columns['kyc_status']->nullable);
-        self::assertSame('int', $aggregator->tables['users']->columns['age']->readableType);
+        $this->assertSame(['id', 'kyc_status', 'age'], array_keys($aggregator->tables['users']->columns));
+        $this->assertSame('string', $aggregator->tables['users']->columns['kyc_status']->readableType);
+        $this->assertTrue($aggregator->tables['users']->columns['kyc_status']->nullable);
+        $this->assertSame('int', $aggregator->tables['users']->columns['age']->readableType);
     }
 
     #[Test]
@@ -589,7 +589,7 @@ PHP, $case));
             });
         PHP);
 
-        self::assertSame(['id'], array_keys($aggregator->tables['users']->columns));
+        $this->assertSame(['id'], array_keys($aggregator->tables['users']->columns));
     }
 
     private function aggregateMigration(string $body): SchemaAggregator

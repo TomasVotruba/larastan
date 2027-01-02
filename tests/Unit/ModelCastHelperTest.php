@@ -52,8 +52,8 @@ final class ModelCastHelperTest extends PHPStanTestCase
         // The model uses #[Table(key: 'uuid', keyType: 'string')], so getCasts() returns
         // ['uuid' => 'string']. Without initializeModelAttributes(), primaryKey stays 'id'
         // and the cast for 'uuid' is never registered.
-        self::assertSame('string', $modelCastHelper->getCastForProperty($classReflection, 'uuid'));
-        self::assertNull($modelCastHelper->getCastForProperty($classReflection, 'id'));
+        $this->assertSame('string', $modelCastHelper->getCastForProperty($classReflection, 'uuid'));
+        $this->assertNull($modelCastHelper->getCastForProperty($classReflection, 'id'));
     }
 
     #[Test]
@@ -68,7 +68,7 @@ final class ModelCastHelperTest extends PHPStanTestCase
 
         $writeableType = $modelCastHelper->getWriteableType(AsEnumCollection::class . ':' . BackedEnumeration::class, new MixedType());
 
-        self::assertSame('iterable<App\Casts\BackedEnumeration>|null', $writeableType->describe(VerbosityLevel::precise()));
+        $this->assertSame('iterable<App\Casts\BackedEnumeration>|null', $writeableType->describe(VerbosityLevel::precise()));
     }
 
     /** @return string[] */
