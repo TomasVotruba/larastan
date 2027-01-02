@@ -16,6 +16,7 @@ use PHPStan\Type\IntegerType;
 use PHPStan\Type\LateResolvableType;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\StringType;
+use PHPStan\Type\Type;
 use PHPStan\Type\VerbosityLevel;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestConfig;
@@ -96,7 +97,7 @@ final class CollectionOfTypeNodeResolverExtensionTest extends PHPStanTestCase
 
         $result = $this->extension->resolve($typeNode, $this->nameScope);
 
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(Type::class, $result);
         $this->assertInstanceOf(LateResolvableType::class, $result);
         $this->assertSame('Illuminate\Database\Eloquent\Collection<string, App\User>', $result->resolve()->describe(VerbosityLevel::precise()));
     }
@@ -123,7 +124,7 @@ final class CollectionOfTypeNodeResolverExtensionTest extends PHPStanTestCase
 
         $result = $this->extension->resolve($typeNode, $this->nameScope);
 
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(Type::class, $result);
         $this->assertInstanceOf(LateResolvableType::class, $result);
         $this->assertStringContainsString($expectedDescription, $result->resolve()->describe(VerbosityLevel::value()));
     }
@@ -137,7 +138,7 @@ final class CollectionOfTypeNodeResolverExtensionTest extends PHPStanTestCase
 
         $collection = $this->extension->resolve($typeNode, $this->nameScope);
 
-        $this->assertNotNull($collection);
+        $this->assertInstanceOf(Type::class, $collection);
         $this->assertInstanceOf(BenevolentUnionType::class, $collection->getIterableKeyType());
 
         foreach ([new IntegerType(), new StringType()] as $keyType) {

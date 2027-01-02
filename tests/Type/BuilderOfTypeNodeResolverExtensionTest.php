@@ -19,6 +19,7 @@ use PHPStan\Type\Generic\TemplateTypeMap;
 use PHPStan\Type\Generic\TemplateTypeScope;
 use PHPStan\Type\Generic\TemplateTypeVariance;
 use PHPStan\Type\LateResolvableType;
+use PHPStan\Type\Type;
 use PHPStan\Type\VerbosityLevel;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestConfig;
@@ -160,7 +161,7 @@ final class BuilderOfTypeNodeResolverExtensionTest extends PHPStanTestCase
 
         $result = $this->extension->resolve($typeNode, $this->nameScope);
 
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(Type::class, $result);
         $this->assertInstanceOf(LateResolvableType::class, $result);
         $this->assertStringContainsString($expectedDescription, $result->resolve()->describe(VerbosityLevel::value()));
     }
