@@ -77,7 +77,7 @@ final readonly class ConfigCollectionRule implements Rule
         $key = $constantStrings[0]->getValue();
 
         return [
-            RuleErrorBuilder::message(sprintf('Config key \'%s\' is not an array.', $key))
+            RuleErrorBuilder::message(sprintf("Config key '%s' is not an array.", $key))
                 ->identifier('larastan.configCollection')
                 ->build(),
         ];
