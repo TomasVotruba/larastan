@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\Empty_\SimplifyEmptyCheckOnEmptyArrayRector;
+use Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector;
 use Rector\CodingStyle\Rector\Closure\ClosureDelegatingCallToFirstClassCallableRector;
 use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
 use Rector\Config\RectorConfig;
@@ -45,6 +46,7 @@ return RectorConfig::configure()
         ReadOnlyPropertyRector::class,
         RemovePhpVersionIdCheckRector::class,
         SimplifyEmptyCheckOnEmptyArrayRector::class,
+        SimplifyIfReturnBoolRector::class,
         StringClassNameToClassConstantRector::class,
     ])
     ->withSkip([

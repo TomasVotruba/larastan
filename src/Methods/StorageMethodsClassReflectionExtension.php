@@ -33,11 +33,7 @@ class StorageMethodsClassReflectionExtension implements MethodsClassReflectionEx
         }
 
         // @phpcs:ignore
-        if ($this->reflectionProvider->getClass(FilesystemAdapter::class)->hasMethod($methodName)) {
-            return true;
-        }
-
-        return false;
+        return $this->reflectionProvider->getClass(FilesystemAdapter::class)->hasMethod($methodName);
     }
 
     public function getMethod(
