@@ -179,12 +179,14 @@ class ModelPropertyHelper
                 );
             } elseif (in_array($column->readableType, ['enum', 'set'], true)) {
                 if ($column->options === null || count($column->options) < 1) {
-                    $readableType = $writableType = new StringType();
+                    $readableType = new StringType();
+                    $writableType = $readableType;
                 } else {
-                    $readableType = $writableType = TypeCombinator::union(...array_map(
+                    $readableType = TypeCombinator::union(...array_map(
                         static fn ($option): ConstantStringType => new ConstantStringType($option),
                         $column->options,
                     ));
+                    $writableType = $readableType;
                 }
             } else {
                 $readableType = $this->stringResolver->resolve($column->readableType);
