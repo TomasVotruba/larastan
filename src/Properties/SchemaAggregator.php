@@ -275,7 +275,7 @@ final class SchemaAggregator
                     continue;
                 }
 
-                if ($secondArg !== null && ! ($secondArg instanceof PhpParser\Node\Expr\ConstFetch && $secondArg->name->toLowerString() === 'null')) {
+                if ($secondArg !== null && (! $secondArg instanceof PhpParser\Node\Expr\ConstFetch || $secondArg->name->toLowerString() !== 'null')) {
                     $columnName = $this->resolveName($secondArg);
 
                     if ($columnName === null) {

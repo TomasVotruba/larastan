@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\BooleanNot\NegatedAndsToPositiveOrsRector;
 use Rector\CodeQuality\Rector\Class_\ConvertStaticToSelfRector;
 use Rector\CodeQuality\Rector\Empty_\SimplifyEmptyCheckOnEmptyArrayRector;
 use Rector\CodeQuality\Rector\Identical\StrlenZeroToIdenticalEmptyStringRector;
@@ -46,6 +47,7 @@ return RectorConfig::configure()
         FinalizeTestCaseClassRector::class,
         FunctionFirstClassCallableRector::class,
         NarrowUnusedSetUpDefinedPropertyRector::class,
+        NegatedAndsToPositiveOrsRector::class,
         PrivatizeFinalClassMethodRector::class,
         PrivatizeFinalClassPropertyRector::class,
         ReadOnlyClassRector::class,
