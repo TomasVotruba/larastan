@@ -345,9 +345,6 @@ class NoUnnecessaryCollectionCallRule implements Rule
         return (new ObjectType(Collection::class))->isSuperTypeOf($calledOnType)->yes();
     }
 
-    /**
-     * Formats the error.
-     */
     protected function formatError(string $methodName): RuleError
     {
         return RuleErrorBuilder::message(sprintf(

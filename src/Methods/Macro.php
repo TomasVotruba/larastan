@@ -21,9 +21,6 @@ use function array_key_exists;
 
 final class Macro implements MethodReflection
 {
-    /**
-     * The is static.
-     */
     private bool $isStatic = false;
 
     /**
