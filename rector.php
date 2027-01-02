@@ -19,6 +19,7 @@ use Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector;
 use Rector\Privatization\Rector\ClassMethod\PrivatizeFinalClassMethodRector;
 use Rector\Privatization\Rector\Property\PrivatizeFinalClassPropertyRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
+use Rector\TypeDeclaration\Rector\ClassLike\OwnClassTypeToSelfRector;
 use Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector;
 use Rector\TypeDeclaration\Rector\FunctionLike\AddClosureParamTypeForArrayReduceRector;
 
@@ -38,6 +39,7 @@ return RectorConfig::configure()
         ClosureReturnTypeRector::class,
         FinalizeTestCaseClassRector::class,
         FunctionFirstClassCallableRector::class,
+        OwnClassTypeToSelfRector::class,
         NarrowUnusedSetUpDefinedPropertyRector::class,
         PrivatizeFinalClassMethodRector::class,
         PrivatizeFinalClassPropertyRector::class,

@@ -26,7 +26,7 @@ final class SchemaTable
         $this->columns[$column->name] = $column;
     }
 
-    public function addReference(string $tableName, SchemaTable|null $table): void
+    public function addReference(string $tableName, self|null $table): void
     {
         $this->references += [$tableName => true] + ($table->references ?? []);
     }
