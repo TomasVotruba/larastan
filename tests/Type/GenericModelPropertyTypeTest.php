@@ -40,7 +40,7 @@ final class GenericModelPropertyTypeTest extends PHPStanTestCase
     /** @return iterable<array{GenericModelPropertyType, GenericModelPropertyType, bool}> */
     public static function dataEquals(): iterable
     {
-        $modelPropertyHelper = static::getContainer()->getByType(ModelPropertyHelper::class);
+        $modelPropertyHelper = self::getContainer()->getByType(ModelPropertyHelper::class);
 
         yield [
             new GenericModelPropertyType(new ObjectType(User::class), $modelPropertyHelper),
@@ -58,7 +58,7 @@ final class GenericModelPropertyTypeTest extends PHPStanTestCase
     #[DataProvider('dataIsSuperTypeOf')]
     public function testIsSuperTypeOf(callable $types, TrinaryLogic $expected): void
     {
-        [$modelPropertyType, $type] = $types(static::getContainer());
+        [$modelPropertyType, $type] = $types(self::getContainer());
 
         $actual = $modelPropertyType->isSuperTypeOf($type);
 
@@ -120,7 +120,7 @@ final class GenericModelPropertyTypeTest extends PHPStanTestCase
         string $expectedTypeClass,
         string $expectedTypeDescription,
     ): void {
-        $types = $types(static::getContainer());
+        $types = $types(self::getContainer());
 
         $actualType            = TypeCombinator::union(...$types);
         $actualTypeDescription = $actualType->describe(VerbosityLevel::precise());
@@ -144,7 +144,7 @@ final class GenericModelPropertyTypeTest extends PHPStanTestCase
         string $expectedTypeClass,
         string $expectedTypeDescription,
     ): void {
-        $types                 = array_reverse($types(static::getContainer()));
+        $types                 = array_reverse($types(self::getContainer()));
         $actualType            = TypeCombinator::union(...$types);
         $actualTypeDescription = $actualType->describe(VerbosityLevel::precise());
 
@@ -197,7 +197,7 @@ final class GenericModelPropertyTypeTest extends PHPStanTestCase
         string $expectedTypeClass,
         string $expectedTypeDescription,
     ): void {
-        $types = $types(static::getContainer());
+        $types = $types(self::getContainer());
 
         $actualType            = TypeCombinator::intersect(...$types);
         $actualTypeDescription = $actualType->describe(VerbosityLevel::precise());
@@ -213,7 +213,7 @@ final class GenericModelPropertyTypeTest extends PHPStanTestCase
         string $expectedTypeClass,
         string $expectedTypeDescription,
     ): void {
-        $actualType            = TypeCombinator::intersect(...array_reverse($types(static::getContainer())));
+        $actualType            = TypeCombinator::intersect(...array_reverse($types(self::getContainer())));
         $actualTypeDescription = $actualType->describe(VerbosityLevel::precise());
 
         $this->assertSame($expectedTypeDescription, $actualTypeDescription);

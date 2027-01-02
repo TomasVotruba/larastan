@@ -32,9 +32,9 @@ final class BuilderOfTypeNodeResolverExtensionTest extends PHPStanTestCase
     {
         parent::setUp();
 
-        $this->extension = static::getContainer()->getByType(BuilderOfTypeNodeResolverExtension::class);
+        $this->extension = self::getContainer()->getByType(BuilderOfTypeNodeResolverExtension::class);
 
-        $this->extension->setTypeNodeResolver(static::getContainer()->getByType(TypeNodeResolver::class));
+        $this->extension->setTypeNodeResolver(self::getContainer()->getByType(TypeNodeResolver::class));
 
         $this->nameScope = new NameScope(null, []);
     }
@@ -129,7 +129,7 @@ final class BuilderOfTypeNodeResolverExtensionTest extends PHPStanTestCase
 
     public function testRelationshipTypeSurvivesPhpDocSerialization(): void
     {
-        $resolver = static::getContainer()->getByType(TypeStringResolver::class);
+        $resolver = self::getContainer()->getByType(TypeStringResolver::class);
         $type     = $resolver->resolve("builder-of<App\User, 'posts'>");
 
         $this->assertSame("builder-of<App\User, 'posts'>", $type->describe(VerbosityLevel::precise()));

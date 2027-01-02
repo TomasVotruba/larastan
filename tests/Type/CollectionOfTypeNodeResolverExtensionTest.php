@@ -29,9 +29,9 @@ final class CollectionOfTypeNodeResolverExtensionTest extends PHPStanTestCase
     {
         parent::setUp();
 
-        $this->extension = static::getContainer()->getByType(CollectionOfTypeNodeResolverExtension::class);
+        $this->extension = self::getContainer()->getByType(CollectionOfTypeNodeResolverExtension::class);
 
-        $this->extension->setTypeNodeResolver(static::getContainer()->getByType(TypeNodeResolver::class));
+        $this->extension->setTypeNodeResolver(self::getContainer()->getByType(TypeNodeResolver::class));
 
         $this->nameScope = new NameScope(null, []);
     }

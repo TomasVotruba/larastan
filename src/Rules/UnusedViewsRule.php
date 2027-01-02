@@ -73,8 +73,8 @@ final class UnusedViewsRule implements Rule
 
         $allViews = iterator_to_array($this->viewFileHelper->getAllViewNames());
 
-        $usedViews = static::filterExistingViews($factory, $usedViews);
-        $allViews  = static::filterExistingViews($factory, $allViews);
+        $usedViews = self::filterExistingViews($factory, $usedViews);
+        $allViews  = self::filterExistingViews($factory, $allViews);
 
         $unusedViews = array_unique(array_diff($allViews, $usedViews));
 
